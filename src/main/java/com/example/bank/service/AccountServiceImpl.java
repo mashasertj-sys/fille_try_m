@@ -55,4 +55,9 @@ public class AccountServiceImpl implements AccountService {
     public List<Account> findAll() { // ← ДОБАВИЛИ МЕТОД
         return accountRepository.findAll();
     }
+
+    @Override
+    public List<Account> findByClientId(Long clientId) {
+        return accountRepository.findByClientId(clientId);
+    }
 }

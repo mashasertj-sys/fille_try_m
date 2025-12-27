@@ -18,26 +18,25 @@ public class Card {
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     private Account account;
 
-    @Column(name = "card_number", nullable = false, length = 16)
+    @Column(name = "card_number", nullable = false, length = 16, unique = true)
     private String cardNumber;
 
     @Column(name = "holder_name", nullable = false)
     private String holderName;
 
+    @Column(name = "cvv", nullable = false, length = 3)
+    private String cvv;
+
     @Column(name = "expiry_date", nullable = false)
     private LocalDate expiryDate;
 
-    @Column(nullable = false, length = 3)
-    private String cvv;
-
     @Column(name = "is_active")
-    private boolean isActive = true;
+    private boolean active = true;
 
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 
     // Геттеры и сеттеры
-
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
@@ -50,14 +49,14 @@ public class Card {
     public String getHolderName() { return holderName; }
     public void setHolderName(String holderName) { this.holderName = holderName; }
 
-    public LocalDate getExpiryDate() { return expiryDate; }
-    public void setExpiryDate(LocalDate expiryDate) { this.expiryDate = expiryDate; }
-
     public String getCvv() { return cvv; }
     public void setCvv(String cvv) { this.cvv = cvv; }
 
-    public boolean isActive() { return isActive; }
-    public void setActive(boolean active) { isActive = active; }
+    public LocalDate getExpiryDate() { return expiryDate; }
+    public void setExpiryDate(LocalDate expiryDate) { this.expiryDate = expiryDate; }
+
+    public boolean isActive() { return active; }
+    public void setActive(boolean active) { this.active = active; }
 
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }

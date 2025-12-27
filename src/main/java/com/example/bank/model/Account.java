@@ -21,7 +21,7 @@ public class Account {
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler", "accounts"})
     private Client client;
 
-    @Column(name = "account_number", nullable = false, length = 20)
+    @Column(name = "account_number", nullable = false, length = 50)
     private String accountNumber;
 
     @Column(nullable = false, precision = 15, scale = 2)
@@ -30,7 +30,7 @@ public class Account {
     @Column(nullable = false, length = 3)
     private String currency = "RUB";
 
-    @Column(name = "is_active")
+    @Column
     private boolean isActive = true;
 
     @Column(name = "created_at", updatable = false)
