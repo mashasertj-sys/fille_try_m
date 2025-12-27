@@ -1,14 +1,17 @@
 package com.example.bank.dto;
 
-import lombok.Data;
+import lombok.*;
+
 import java.math.BigDecimal;
 
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class AccountDto {
     private Long id;
     private Long clientId;
     private String accountNumber;
-    private BigDecimal balance;
     private String currency;
-    private boolean isActive;
+    private BigDecimal balance;
+    private Boolean active;
 }

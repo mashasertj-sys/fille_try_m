@@ -9,5 +9,5 @@ public interface ClientService {
     Client findById(Long id);
     Client updateClient(Long id, ClientCreateRequest request);
     void deleteClient(Long id);
-    List<Client> findAll(); // ← ДОБАВИЛИ МЕТОД
+    List<Client> findAll();
 }

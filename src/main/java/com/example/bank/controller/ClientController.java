@@ -1,5 +1,7 @@
 package com.example.bank.controller;
 
+import com.example.bank.service.AccountService; // ← ДОБАВЬ ЭТУ СТРОКУ
+import com.example.bank.model.Account;
 import com.example.bank.model.Client;
 import com.example.bank.dto.ClientCreateRequest;
 import com.example.bank.service.ClientService;
@@ -42,7 +44,16 @@ public class ClientController {
 
     @GetMapping
     public ResponseEntity<List<Client>> getAllClients() {
-        List<Client> clients = clientService.findAll(); // ← если есть в сервисе
+        List<Client> clients = clientService.findAll();
         return ResponseEntity.ok(clients);
     }
+
+    @GetMapping("/{id}/accounts")
+    public ResponseEntity<List<Account>> getAccountsByClient(@PathVariable Long id) {
+        List<Account> accounts = accountService.findByClientId(id);
+        return ResponseEntity.ok(accounts);
+    }
+
+    @Autowired
+    private AccountService accountService;
 }

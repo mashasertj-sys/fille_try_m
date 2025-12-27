@@ -1,51 +1,62 @@
 package com.example.bank.controller;
 
 import com.example.bank.model.Account;
-import com.example.bank.dto.AccountCreateRequest;
-import com.example.bank.dto.AccountUpdateRequest;
 import com.example.bank.service.AccountService;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/accounts")
+@RequiredArgsConstructor
 public class AccountController {
 
-    @Autowired
-    private AccountService accountService;
+    private final AccountService accountService;
 
-    @PostMapping
-    public ResponseEntity<Account> createAccount(@RequestBody AccountCreateRequest request) {
-        Account account = accountService.createAccount(request);
-        return ResponseEntity.status(201).body(account);
+    // GET /api/accounts → список всех счетов
+    @GetMapping
+    public ResponseEntity<List<Account>> getAllAccounts() {
+        List<Account> accounts = accountService.findAll();
+        return ResponseEntity.ok(accounts);
     }
 
+    // GET /api/accounts/{id} → счёт по ID
     @GetMapping("/{id}")
-    public ResponseEntity<Account> getAccount(@PathVariable Long id) {
+    public ResponseEntity<Account> getAccountById(@PathVariable Long id) {
         Account account = accountService.findById(id);
         return ResponseEntity.ok(account);
     }
 
+    // POST /api/accounts → создать счёт
+    @PostMapping
+    public ResponseEntity<Account> createAccount(@RequestBody Account account) {
+        Account saved = accountService.create(account);
+        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
+    }
+
+    // PUT /api/accounts/{id} → обновить счёт
     @PutMapping("/{id}")
-    public ResponseEntity<Account> updateAccount(@PathVariable Long id, @RequestBody AccountUpdateRequest request) {
-        Account account = accountService.findById(id);
-        if (account == null) {
-            throw new RuntimeException("Счёт с ID " + id + " не найден");
-        }
-
-        // Обновляем ТОЛЬКО допустимые поля
-        account.setAccountNumber(request.getAccountNumber());
-        account.setCurrency(request.getCurrency());
-        account.setActive(request.isActive());
-
-        Account updated = accountService.updateAccount(account);
+    public ResponseEntity<Account> updateAccount(
+            @PathVariable Long id,
+            @RequestBody Account accountDetails) {
+        Account updated = accountService.update(id, accountDetails);
         return ResponseEntity.ok(updated);
     }
 
+    // DELETE /api/accounts/{id} → деактивировать счёт
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteAccount(@PathVariable Long id) {
-        accountService.deleteAccount(id);
+        accountService.deactivate(id);
         return ResponseEntity.noContent().build();
+    }
+
+    // GET /api/accounts/client/{clientId} → счета клиента
+    @GetMapping("/client/{clientId}")
+    public ResponseEntity<List<Account>> getAccountsByClientId(@PathVariable Long clientId) {
+        List<Account> accounts = accountService.findByClientId(clientId);
+        return ResponseEntity.ok(accounts);
     }
 }
